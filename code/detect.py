@@ -6,7 +6,10 @@ from rapidfuzz import fuzz
 W=sys.argv[1]; MIN_SCORE=float(sys.argv[2]) if len(sys.argv)>2 else 80
 STOP=set("the a an and or of to in on at by for with from as is was be are were it its this that these those his her their our your my thy thee thou i we you he she they them him me us not no but so if then than all".split())
 def norm_tok(s):
-    s=unicodedata.normalize('NFKC',s).lower().replace('ſ','s')
+    # NFKD: ligatures (ﬁ -> fi) and long s (ſ -> s) become plain letters, and accented
+    # letters split into letter + accent mark; dropping the marks keeps naïve -> naive
+    s=unicodedata.normalize('NFKD',s).lower()
+    s=''.join(ch for ch in s if not unicodedata.combining(ch))
     return re.sub(r"[^a-z]","",s)
 def tokens(text):
     # join hyphenated line breaks, keep char offsets in ORIGINAL text
