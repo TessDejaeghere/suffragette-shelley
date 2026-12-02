@@ -1,0 +1,6 @@
+data/
+work*/
+*.xlsx
+*.jsonl
+.env
+OR.txt

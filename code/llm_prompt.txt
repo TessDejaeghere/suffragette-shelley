@@ -1,0 +1,9 @@
+Taak: lees het tekstvenster uit een feministisch tijdschrift (1909-1930). Bepaal of het
+venster verwijst naar Percy Bysshe Shelley: zijn persoon, leven, werk, een citaat
+(met of zonder naam), een parafrase of een allusie.
+Geef: label (citaat | citaat zonder naam | werk | werk zonder naam | persoon | allusie | geen),
+een LETTERLIJK bewijsfragment uit het venster, en een korte uitleg.
+Regels: geen letterlijk fragment = 'geen'. Familie (Godwin, Wollstonecraft, Mary Shelley)
+telt niet als verwijzing naar Percy tenzij hij zelf bedoeld wordt. Let op valkuilen:
+andere dichters (Byron, Keats, Campbell), mythen zonder Shelley-kenmerken, OCR-fouten.
+Meld een verkeerde toeschrijving door de auteur.
