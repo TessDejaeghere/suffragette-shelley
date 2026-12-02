@@ -25,9 +25,12 @@ def ask(d):
     m = re.search(r'\{.*\}', txt, re.S); refs = json.loads(m.group(0))['refs'] if m else []
     for a in refs: a['verbatim'] = ns(a.get('span') or '') in ns(d['texts']) and bool(a.get('span'))
     return {'id': d['identifier'], 'journal': d['journal_names'], 'refs': refs, 'cost': r.get('usage', {}).get('cost', 0)}
+def safe(d):
+    try: return ask(d)
+    except Exception as e: return {'id': d['identifier'], 'journal': d['journal_names'], 'refs': [], 'cost': 0, 'error': repr(e)[:300]}
 docs = [json.loads(l) for l in open(src, encoding='utf-8')]
 docs = [d for d in docs if d['journal_names'] == journal]
-with ThreadPoolExecutor(4) as ex, open(out, 'w', encoding='utf-8') as f:
-    for res in ex.map(ask, docs):
+with ThreadPoolExecutor(int(os.environ.get("WORKERS", "4"))) as ex, open(out, 'w', encoding='utf-8') as f:
+    for res in ex.map(safe, docs):
         f.write(json.dumps(res, ensure_ascii=False) + '\n'); f.flush()
         print(res['id'], len(res['refs']), round(res['cost'] or 0, 3))
